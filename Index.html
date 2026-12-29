@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e6d6bc">
+<title>Happy New Year, Krishnajii</title>
+<style>
+  :root {
+    --ink: #523d2e;
+    --wine: #873e43;
+    --wine-dark: #5c252a;
+    --paper: #f8efe0;
+    --paper-edge: #e5d2b3;
+    --env-back: #ceb48c;
+    --env-flap: #c2a275;
+    --env-pocket: #dec59d;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: hidden;
+    display: grid;
+    place-items: center;
+    padding: 34px 16px 56px;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(ellipse at 12% 10%, rgba(255, 250, 240, 0.78) 0, transparent 42%),
+      radial-gradient(ellipse at 88% 85%, rgba(154, 119, 83, 0.18) 0, transparent 42%),
+      repeating-linear-gradient(0deg, rgba(118, 91, 56, 0.04) 0 1px, transparent 1px 4px),
+      #e6d6bc;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.14;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  }
+
+  .corner {
+    position: fixed;
+    font-size: 36px;
+    opacity: 0.45;
+    z-index: 0;
+    pointer-events: none;
+    filter: sepia(0.3) drop-shadow(0 4px 6px rgba(80, 50, 20, 0.15));
+    animation: sway 6s ease-in-out infinite;
+  }
+  .c1 { top: 4%; left: 4%; }
+  .c2 { top: 8%; right: 5%; animation-delay: -2s; font-size: 30px; }
+  .c3 { bottom: 5%; left: 5%; animation-delay: -1s; font-size: 32px; }
+  .c4 { bottom: 7%; right: 4%; animation-delay: -3.5s; }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-10deg) translateY(0); }
+    50% { transform: rotate(10deg) translateY(-10px); }
+  }
+
+  .scene {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 460px);
+    text-align: center;
+  }
+
+  .kicker {
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #8a7259;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-weight: normal;
+    font-size: clamp(28px, 8vw, 40px);
+    line-height: 1.14;
+    margin: 0;
+    color: #634833;
+  }
+
+  .sub {
+    font-style: italic;
+    color: #826a51;
+    font-size: 15px;
+    margin: 8px 0 30px;
+  }
+
+  .envelope-wrap {
+    position: relative;
+    width: min(88vw, 356px);
+    height: 244px;
+    margin: 0 auto 14px;
+    perspective: 1200px;
+    filter: drop-shadow(0 20px 22px rgba(72, 46, 24, 0.22));
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .envelope {
+    position: absolute;
+    inset: 20px 0 0;
+    cursor: pointer;
+    outline: none;
+    touch-action: pan-x;
+    user-select: none;
+  }
+
+  .envelope:focus-visible {
+    outline: 3px solid var(--wine);
+    outline-offset: 8px;
+    border-radius: 8px;
+  }
+
+  .back {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #c7ac83, var(--env-back));
+    box-shadow: inset 0 0 24px rgba(92, 62, 32, 0.18);
+  }
+
+  .letter-peek {
+    position: absolute;
+    left: 7%;
+    width: 86%;
+    height: 82%;
+    top: 8%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #fcf5e8, #eedec3);
+    border: 1px solid rgba(169, 139, 98, 0.35);
+    border-radius: 2px;
+    box-shadow: 0 2px 10px rgba(70, 45, 20, 0.12);
+    z-index: 2;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), top 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .letter-peek::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(180, 151, 112, 0.35);
+  }
+
+  .peek-text {
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.45;
+    color: #76583e;
+    padding: 15px;
+  }
+
+  .flap {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 60%;
+    background: linear-gradient(180deg, #b89668, var(--env-flap));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.35s;
+    z-index: 5;
+    backface-visibility: hidden;
+  }
+
+  .pocket {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #e6d1ae 0%, var(--env-pocket) 60%, #d4b88e 100%);
+    clip-path: polygon(0 100%, 0 0, 50% 56%, 100% 0, 100% 100%);
+    border-radius: 0 0 6px 6px;
+    z-index: 4;
+  }
+
+  .seal {
+    position: absolute;
+    z-index: 7;
+    left: 50%;
+    top: 49%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 35% 30%, #cf7e7b, var(--wine) 66%, var(--wine-dark));
+    color: #f9ebd4;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 10px rgba(68, 32, 28, 0.45), inset 0 0 0 2px rgba(224, 166, 152, 0.48);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .seal-hint {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #826a51;
+    margin: 6px 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    animation: pulse 2.2s ease-in-out infinite;
+    transition: opacity 0.4s ease;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.95; transform: translateY(0); }
+    50% { opacity: 0.45; transform: translateY(-3px); }
+  }
+
+  .open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+    transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.25s;
+  }
+
+  .open .seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(-25deg);
+    pointer-events: none;
+  }
+
+  .open .letter-peek {
+    top: -42%;
+    transform: translateY(-6px);
+    z-index: 3;
+    transition-delay: 0.25s;
+  }
+
+  .open .envelope-wrap {
+    transform: scale(0.92);
+  }
+
+  .letter-shell {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+    transition:
+      grid-template-rows 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.65s ease,
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    margin: 0 auto;
+    width: min(100%, 435px);
+  }
+
+  .letter-shell.show {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    margin-top: 10px;
+  }
+
+  .letter-inner {
+    overflow: hidden;
+  }
+
+  .letter {
+    position: relative;
+    text-align: left;
+    padding: 36px 26px 30px;
+    background:
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.6), transparent 55%),
+      linear-gradient(145deg, var(--paper), var(--paper-edge));
+    border: 1px solid rgba(185, 155, 112, 0.45);
+    border-radius: 3px;
+    box-shadow: 0 18px 40px rgba(78, 54, 30, 0.18);
+  }
+
+  .letter::before {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1px solid rgba(185, 155, 112, 0.4);
+    pointer-events: none;
+  }
+
+  .date {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #947957;
+    margin-bottom: 18px;
+  }
+
+  .letter h2 {
+    font-size: 25px;
+    font-weight: normal;
+    margin: 0 0 16px;
+    color: #6b4932;
+  }
+
+  .letter p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 14px;
+    color: #564130;
+  }
+
+  .polaroid-grid {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 24px 0 22px;
+  }
+
+  .polaroid {
+    position: relative;
+    width: 112px;
+    background: #fffcf5;
+    padding: 7px 7px 22px;
+    border-radius: 2px;
+    box-shadow: 0 8px 18px rgba(72, 48, 28, 0.18);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    cursor: pointer;
+  }
+
+  .polaroid::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 42px;
+    height: 13px;
+    background: rgba(214, 188, 150, 0.65);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .polaroid.p1 { transform: rotate(-4deg); }
+  .polaroid.p2 { transform: rotate(2.5deg); }
+  .polaroid.p3 { transform: rotate(-2.5deg); }
+
+  .polaroid:hover, .polaroid:active {
+    transform: rotate(0deg) scale(1.08) translateY(-4px);
+    box-shadow: 0 14px 26px rgba(72, 48, 28, 0.24);
+    z-index: 10;
+  }
+
+  .polaroid img {
+    width: 100%;
+    height: 112px;
+    object-fit: cover;
+    display: block;
+    filter: sepia(0.12) contrast(1.02) saturate(0.96);
+    background: #e9decb;
+  }
+
+  .caption {
+    font-size: 10.5px;
+    font-style: italic;
+    color: #7b6047;
+    text-align: center;
+    margin-top: 7px;
+  }
+
+  .signoff {
+    margin-top: 22px;
+    font-style: italic;
+    color: #76583e;
+    line-height: 1.65;
+  }
+
+  .signature {
+    font-size: 25px;
+    font-style: italic;
+    color: var(--wine);
+    margin-top: 4px;
+  }
+
+  .ps {
+    font-size: 13.5px !important;
+    font-style: italic;
+    color: #8a6d50 !important;
+    margin-top: 18px !important;
+    border-top: 1px dashed rgba(180, 148, 108, 0.45);
+    padding-top: 12px;
+  }
+
+  .close-btn {
+    display: inline-block;
+    margin-top: 18px;
+    background: none;
+    border: 1px solid rgba(135, 62, 67, 0.4);
+    color: var(--wine);
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 8px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .close-btn:hover {
+    background: var(--wine);
+    color: #fbf3e4;
+  }
+
+  .petals {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 8;
+  }
+
+  .petal {
+    position: absolute;
+    top: -40px;
+    font-size: 18px;
+    opacity: 0.78;
+    animation: fall linear forwards;
+    filter: drop-shadow(0 2px 3px rgba(80, 45, 25, 0.12));
+  }
+
+  @keyframes fall {
+    to {
+      transform: translate3d(var(--drift), 112vh, 0) rotate(520deg);
+      opacity: 0.05;
+    }
+  }
+
+  .footer {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: #927b61;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 400px) {
+    .letter { padding: 30px 18px 26px; }
+    .polaroid { width: 96px; }
+    .polaroid img { height: 96px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="corner c1">❀</div>
+<div class="corner c2">✿</div>
+<div class="corner c3">❁</div>
+<div class="corner c4">❀</div>
+<div class="petals" id="petals"></div>
+
+<main class="scene">
+  <div class="kicker">A little keepsake for a new year</div>
+  <h1>For you, Krishnajii</h1>
+  <p class="sub">Swipe up or tap the envelope ♡</p>
+
+  <div class="envelope-wrap" id="wrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Swipe or tap to open your letter">
+      <div class="back"></div>
+      <div class="letter-peek">
+        <div class="peek-text">A little something<br>just for you...</div>
+      </div>
+      <div class="flap"></div>
+      <div class="pocket"></div>
+      <div class="seal" id="seal">SK</div>
+    </div>
+  </div>
+
+  <p class="seal-hint" id="hint">↑ SWIPE UP OR TAP TO OPEN</p>
+
+  <div class="letter-shell" id="letterShell">
+    <div class="letter-inner">
+      <article class="letter" id="letter">
+        <div class="date">New Year 2027 · A little note</div>
+        <h2>Happy New Year Krishnajii,</h2>
+
+        <p>Before this year gets any busier, I just wanted to tell you something.</p>
+
+        <p>U are honestly one of the best people I got to know in 2026. I’m really, really glad our paths crossed. It’s funny how someone who was once just a stranger can slowly become someone whose messages make me smile.</p>
+
+        <div class="polaroid-grid">
+          <div class="polaroid p1">
+            <img src="image_fe3167.jpg" alt="Krishna smiling softly near plants">
+            <div class="caption">that sweet smile ♡</div>
+          </div>
+          <div class="polaroid p2">
+            <img src="image_e862b3.jpg" alt="Close-up portrait of Krishna">
+            <div class="caption">favourite eyes</div>
+          </div>
+          <div class="polaroid p3">
+            <img src="image_43cdcb.jpg" alt="Krishna in a saree by warm lights">
+            <div class="caption">pure grace</div>
+          </div>
+        </div>
+
+        <p>I don’t know whether you realise it, but there’s something genuinely pretty about you. Not just your eyes or ur smile, but the way you express yourself, the little things you say ur thoughts, and even those adorable moments when you get annoyed with me.</p>
+
+        <p>And plzz, take care ……really don’t be too hard on yourself. You don’t always have to be strong uk and you don’t have to have everything figured out.</p>
+
+        <p>Also, one little reminder, no matter how grown up you become, you’re still a cute little baby sometimes. So plz don’t lose that silly, adorable side of yours. I hope life never takes that away from u.</p>
+
+        <p>Tq for being one of the sweetest surprises of my 2026. Tq for the conversations, the random bakbak, and for putting up with this annoying artist boy.</p>
+
+        <div class="signoff">
+          <div class="signature">~ SK</div>
+        </div>
+
+        <p class="ps">( btw u r allowed to be angry with me sometimes, but not for too long. I still hve plenty of teasing left for 2027)</p>
+
+        <div style="text-align:center;">
+          <button type="button" class="close-btn" id="closeBtn">Fold & tuck back inside</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="footer">MADE WITH A LITTLE WARMTH · JUST FOR YOU</div>
+</main>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const wrap = document.getElementById('wrap');
+  const letterShell = document.getElementById('letterShell');
+  const hint = document.getElementById('hint');
+  const closeBtn = document.getElementById('closeBtn');
+  const petals = document.getElementById('petals');
+
+  let isOpen = false;
+  let touchStartY = null;
+
+  function burstPetals(count = 26) {
+    const flowers = ['✿', '❀', '❁', '✾', '🌸'];
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const p = document.createElement('span');
+        p.className = 'petal';
+        p.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.fontSize = (14 + Math.random() * 12) + 'px';
+        p.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+        p.style.animationDuration = (5 + Math.random() * 5) + 's';
+        petals.appendChild(p);
+        setTimeout(() => p.remove(), 10500);
+      }, i * 95);
+    }
+  }
+
+  function openLetter() {
+    if (isOpen) return;
+    isOpen = true;
+    wrap.classList.add('open');
+    hint.textContent = 'TAP ENVELOPE TO FOLD BACK IN';
+    burstPetals(28);
+
+    setTimeout(() => {
+      if (!isOpen) return;
+      letterShell.classList.add('show');
+      setTimeout(() => {
+        document.getElementById('letter').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 300);
+    }, 420);
+  }
+
+  function closeLetter() {
+    if (!isOpen) return;
+    isOpen = false;
+    letterShell.classList.remove('show');
+    setTimeout(() => {
+      wrap.classList.remove('open');
+      hint.textContent = '↑ SWIPE UP OR TAP TO OPEN';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 320);
+  }
+
+  function toggleLetter() {
+    isOpen ? closeLetter() : openLetter();
+  }
+
+  envelope.addEventListener('click', toggleLetter);
+  closeBtn.addEventListener('click', closeLetter);
+
+  envelope.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleLetter();
+    }
+  });
+
+  envelope.addEventListener('touchstart', e => {
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  envelope.addEventListener('touchend', e => {
+    if (touchStartY === null) return;
+    const diff = touchStartY - e.changedTouches[0].clientY;
+    if (diff > 35 && !isOpen) {
+      openLetter();
+    } else if (diff < -35 && isOpen) {
+      closeLetter();
+    }
+    touchStartY = null;
+  }, { passive: true });
+
+  setInterval(() => {
+    if (document.hidden) return;
+    burstPetals(1);
+  }, 2400);
+</script>
+</body>
+</html>
